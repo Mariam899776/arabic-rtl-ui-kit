@@ -652,5 +652,29 @@ a {
 
   .content {
     padding: 24px 18px 60px;
+    overflow-x: hidden;
+  }
+
+  /* A props table full of nowrap code chips is the one thing that can push the
+     whole page wider than a phone. Let it scroll inside itself instead. */
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: normal;
+  }
+
+  .table code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .kv td,
+  .kv th {
+    overflow-wrap: anywhere;
+  }
+
+  .demo__body,
+  .admin {
+    min-inline-size: 0;
   }
 }

@@ -11,6 +11,10 @@ Docs: https://mariam899776.github.io/arabic-rtl-ui-kit/
 
 ![صفحة التوثيق](docs/screenshots/docs-home.png)
 
+شاشة إدارة مبنية من المكتبة نفسها (فلترة، جدول، ملخص، ونافذة تفاصيل):
+
+![شاشة إدارة عربية](docs/screenshots/docs-admin.png)
+
 ## اللي جواها
 
 **الاتجاه والأرقام**
