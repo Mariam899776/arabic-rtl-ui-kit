@@ -298,7 +298,7 @@ function DatesSection() {
             label="Booking date"
             value={date}
             onChange={setDate}
-            hint="الأسهم تنقل يوم، PageUp/PageDown تنقل شهر"
+            hint="Arrow keys move a day, PageUp and PageDown move a month"
           />
           <table className="kv">
             <tbody>
@@ -307,15 +307,15 @@ function DatesSection() {
                 <td dir="ltr">{date ? toISODate(date) : '—'}</td>
               </tr>
               <tr>
-                <th>هجري</th>
+                <th>Hijri</th>
                 <td>{date ? formatHijri(date) : '—'}</td>
               </tr>
               <tr>
-                <th>ميلادي</th>
+                <th>Gregorian</th>
                 <td>{date ? formatGregorian(date) : '—'}</td>
               </tr>
               <tr>
-                <th>اليوم</th>
+                <th>Day</th>
                 <td>{date ? weekdayName(date) : '—'}</td>
               </tr>
               <tr>
@@ -498,61 +498,61 @@ function ComponentsSection() {
             <Button variant="danger">Delete</Button>
           </div>
           <div className="row">
-            <Button size="sm">صغير</Button>
-            <Button loading>بيحفظ…</Button>
-            <Button disabled>مقفول</Button>
+            <Button size="sm">Small</Button>
+            <Button loading>Saving…</Button>
+            <Button disabled>Disabled</Button>
           </div>
         </Demo>
-        <Demo title="TextField و Select">
-          <TextField label="اسم العميل" value={name} onChange={setName} hint="الحقل بيتقلب لوحده لو الاسم إنجليزي" />
+        <Demo title="TextField and Select">
+          <TextField label="Customer name" value={name} onChange={setName} hint="The field flips on its own when the name is Latin" />
           <Select
-            label="المحافظة"
+            label="Governorate"
             value={city}
             onChange={setCity}
             options={[
-              { value: 'cairo', label: 'القاهرة' },
-              { value: 'giza', label: 'الجيزة' },
-              { value: 'alex', label: 'الإسكندرية' },
-              { value: 'sharqia', label: 'الشرقية' },
+              { value: 'cairo', label: 'Cairo' },
+              { value: 'giza', label: 'Giza' },
+              { value: 'alex', label: 'Alexandria' },
+              { value: 'sharqia', label: 'Sharqia' },
             ]}
           />
-          <TextField label="ملاحظات" value={note} onChange={setNote} />
+          <TextField label="Notes" value={note} onChange={setNote} />
         </Demo>
       </div>
 
-      <Demo title="DataTable" note="ترتيب من أي عمود، أرقام بعرض ثابت، وتقسيم صفحات بالعربي">
+      <Demo title="DataTable" note="Sort from any column, fixed-width numbers, pagination in Arabic">
         <DataTable
-          caption="الوحدات المتاحة"
+          caption="Available units"
           rows={rows}
           pageSize={3}
           getRowId={(row) => row.id}
           columns={[
-            { key: 'unit', header: 'الوحدة', value: (row) => row.unit, sortable: true },
-            { key: 'floor', header: 'الدور', value: (row) => row.floor, align: 'numeric', sortable: true },
-            { key: 'seats', header: 'الأفراد', value: (row) => row.seats, align: 'numeric', sortable: true },
-            { key: 'price', header: 'السعر', value: (row) => row.price, align: 'numeric', sortable: true },
-            { key: 'date', header: 'متاحة من', value: (row) => row.date },
+            { key: 'unit', header: 'Unit', value: (row) => row.unit, sortable: true },
+            { key: 'floor', header: 'Floor', value: (row) => row.floor, align: 'numeric', sortable: true },
+            { key: 'seats', header: 'Seats', value: (row) => row.seats, align: 'numeric', sortable: true },
+            { key: 'price', header: 'Price', value: (row) => row.price, align: 'numeric', sortable: true },
+            { key: 'date', header: 'Free from', value: (row) => row.date },
           ]}
         />
       </Demo>
 
-      <Demo title="Dialog" note="فوكس محبوس جواه، Escape يقفل، والزرار بيرجع الفوكس مكانه">
-        <Button onClick={() => setDialogOpen(true)}>افتحي نافذة تأكيد</Button>
+      <Demo title="Dialog" note="Focus trapped inside, Escape closes it, focus returns to the button">
+        <Button onClick={() => setDialogOpen(true)}>Open a confirm dialog</Button>
         <Dialog
           open={dialogOpen}
           onClose={() => setDialogOpen(false)}
-          title="تأكيد الحجز"
-          description="الوحدة هتتحجز باسم العميل لمدة ٢٤ ساعة."
+          title="Confirm the booking"
+          description="The unit is held in the customer name for 24 hours."
           footer={
             <>
-              <Button onClick={() => setDialogOpen(false)}>تأكيد</Button>
+              <Button onClick={() => setDialogOpen(false)}>Confirm</Button>
               <Button variant="secondary" onClick={() => setDialogOpen(false)}>
-                إلغاء
+                Cancel
               </Button>
             </>
           }
         >
-          <p>راجعي البيانات قبل التأكيد. الحجز بعد التأكيد مش بيتلغي من الشاشة دي.</p>
+          <p>Check the details before confirming. Once confirmed, a booking cannot be cancelled from this screen.</p>
         </Dialog>
       </Demo>
     </Section>
@@ -662,36 +662,36 @@ function AdminSection() {
   return (
     <Section
       id="admin"
-      title="شاشة إدارة كاملة"
-      lead="المكوّنات بتتجمّع في شاشة واحدة: فلاتر، جدول، ملخص، ونافذة تفاصيل. دي الشاشة اللي أي نظام عربي بتبدأ منها."
+      title="A complete admin screen"
+      lead="The components assemble into one screen: filters, a table, a summary and a detail dialog. It is the screen any Arabic system starts from."
     >
       <div className="admin">
         <div className="admin__bar">
-          <TextField label="بحث" value={search} onChange={setSearch} placeholder="اسم العميل أو رقم الحجز" />
+          <TextField label="Search" value={search} onChange={setSearch} placeholder="Customer name or booking number" />
           <Select
-            label="الحالة"
+            label="Status"
             value={status}
             onChange={setStatus}
             options={[
-              { value: 'confirmed', label: 'مؤكد' },
-              { value: 'pending', label: 'مستني تأكيد' },
-              { value: 'cancelled', label: 'ملغي' },
+              { value: 'confirmed', label: 'Confirmed' },
+              { value: 'pending', label: 'Awaiting confirmation' },
+              { value: 'cancelled', label: 'Cancelled' },
             ]}
           />
-          <DateField label="من تاريخ" value={fromDate} onChange={setFromDate} />
+          <DateField label="From date" value={fromDate} onChange={setFromDate} />
         </div>
 
         <div className="admin__stats">
           <div className="stat">
-            <span className="stat__label">عدد الحجوزات</span>
+            <span className="stat__label">Bookings</span>
             <span className="stat__value">{formatNumber(filtered.length)}</span>
           </div>
           <div className="stat">
-            <span className="stat__label">إجمالي المبالغ</span>
+            <span className="stat__label">Total amount</span>
             <span className="stat__value">{formatCurrency(total, { decimals: 0 })}</span>
           </div>
           <div className="stat">
-            <span className="stat__label">مستني تأكيد</span>
+            <span className="stat__label">Awaiting confirmation</span>
             <span className="stat__value">{formatNumber(filtered.filter((row) => row.status === 'pending').length)}</span>
           </div>
         </div>
@@ -699,17 +699,17 @@ function AdminSection() {
         <DataTable
           rows={filtered}
           getRowId={(row) => row.id}
-          emptyMessage="مفيش حجوزات مطابقة للفلتر"
+          emptyMessage="No bookings match the filter"
           columns={[
-            { key: 'id', header: 'رقم الحجز', value: (row) => row.id, sortable: true },
-            { key: 'customer', header: 'العميل', value: (row) => row.customer, sortable: true, truncateAt: 18 },
-            { key: 'phone', header: 'الموبايل', value: (row) => row.phone },
-            { key: 'service', header: 'الخدمة', value: (row) => row.service, sortable: true },
-            { key: 'amount', header: 'المبلغ', value: (row) => row.amount, align: 'numeric', sortable: true },
-            { key: 'date', header: 'التاريخ', value: (row) => row.date, sortable: true },
+            { key: 'id', header: 'Booking', value: (row) => row.id, sortable: true },
+            { key: 'customer', header: 'Customer', value: (row) => row.customer, sortable: true, truncateAt: 18 },
+            { key: 'phone', header: 'Mobile', value: (row) => row.phone },
+            { key: 'service', header: 'Service', value: (row) => row.service, sortable: true },
+            { key: 'amount', header: 'Amount', value: (row) => row.amount, align: 'numeric', sortable: true },
+            { key: 'date', header: 'Date', value: (row) => row.date, sortable: true },
             {
               key: 'status',
-              header: 'الحالة',
+              header: 'Status',
               render: (row) => (
                 <span
                   className={
@@ -726,7 +726,7 @@ function AdminSection() {
               align: 'end',
               render: (row) => (
                 <Button size="sm" variant="ghost" onClick={() => setSelected(row)}>
-                  تفاصيل
+                  Details
                 </Button>
               ),
             },
@@ -737,19 +737,19 @@ function AdminSection() {
       <Dialog
         open={selected !== null}
         onClose={() => setSelected(null)}
-        title={selected ? `حجز ${selected.id}` : ''}
+        title={selected ? `Booking ${selected.id}` : ''}
         description={selected ? `${selected.customer} — ${selected.phone}` : undefined}
-        footer={<Button onClick={() => setSelected(null)}>تمام</Button>}
+        footer={<Button onClick={() => setSelected(null)}>Close</Button>}
       >
         {selected ? (
           <table className="kv">
             <tbody>
               <tr>
-                <th>المبلغ</th>
+                <th>Amount</th>
                 <td>{formatCurrency(selected.amount)}</td>
               </tr>
               <tr>
-                <th>الموبايل</th>
+                <th>Mobile</th>
                 <td dir="ltr">{selected.phone}</td>
               </tr>
             </tbody>
@@ -762,9 +762,9 @@ function AdminSection() {
 
 function InstallSection() {
   return (
-    <Section id="install" title="التثبيت والاستخدام" lead="حزمة واحدة، React 18 أو أحدث، بدون أي تبعيات تانية.">
-      <Code caption="تثبيت">{`npm i arabic-rtl-ui-kit`}</Code>
-      <Code caption="التهيئة مرة واحدة في جذر التطبيق">{`import { ArabicProvider } from 'arabic-rtl-ui-kit';
+    <Section id="install" title="Install and use" lead="One package, React 18 or newer, no other dependencies.">
+      <Code caption="Install">{`npm i arabic-rtl-ui-kit`}</Code>
+      <Code caption="Set up once at the root of the app">{`import { ArabicProvider } from 'arabic-rtl-ui-kit';
 import 'arabic-rtl-ui-kit/styles.css';
 
 export function Root() {
@@ -779,10 +779,10 @@ export function Root() {
         <table className="table">
           <thead>
             <tr>
-              <th>الخاصية</th>
-              <th>النوع</th>
-              <th>الافتراضي</th>
-              <th>بتعمل إيه</th>
+              <th>Prop</th>
+              <th>Type</th>
+              <th>Default</th>
+              <th>What it does</th>
             </tr>
           </thead>
           <tbody>
@@ -796,7 +796,7 @@ export function Root() {
               <td>
                 <code>'arabic-indic'</code>
               </td>
-              <td>شكل الأرقام في كل المكوّنات</td>
+              <td>Numeral shape across every component</td>
             </tr>
             <tr>
               <td>
@@ -808,7 +808,7 @@ export function Root() {
               <td>
                 <code>'both'</code>
               </td>
-              <td>التقويم اللي بيتعرض في التواريخ</td>
+              <td>Which calendar the dates display</td>
             </tr>
             <tr>
               <td>
@@ -820,7 +820,7 @@ export function Root() {
               <td>
                 <code>'rtl'</code>
               </td>
-              <td>اتجاه الشجرة كلها</td>
+              <td>Direction of the whole tree</td>
             </tr>
             <tr>
               <td>
@@ -832,7 +832,7 @@ export function Root() {
               <td>
                 <code>6</code>
               </td>
-              <td>أول يوم في الأسبوع (٦ = السبت)</td>
+              <td>First day of the week (6 = Saturday)</td>
             </tr>
             <tr>
               <td>
@@ -844,18 +844,18 @@ export function Root() {
               <td>
                 <code>'ar-EG'</code>
               </td>
-              <td>اللغة اللي بتتكتب في lang</td>
+              <td>The language written into lang</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div className="props">
-        <h3 className="props__title">دوال بتتصدّر لوحدها</h3>
+        <h3 className="props__title">Functions exported on their own</h3>
         <table className="table">
           <thead>
             <tr>
-              <th>الدالة</th>
-              <th>بتعمل إيه</th>
+              <th>Function</th>
+              <th>What it does</th>
             </tr>
           </thead>
           <tbody>
@@ -863,37 +863,37 @@ export function Root() {
               <td>
                 <code>formatNumber</code>, <code>formatCurrency</code>, <code>formatPercent</code>, <code>formatCount</code>
               </td>
-              <td>تنسيق أرقام ومبالغ وجمع عربي</td>
+              <td>Numbers, currency and Arabic counts</td>
             </tr>
             <tr>
               <td>
                 <code>toArabicDigits</code>, <code>toLatinDigits</code>, <code>parseNumber</code>
               </td>
-              <td>تبديل شكل الأرقام وقراءة اللي المستخدم كتبه</td>
+              <td>Switch numeral shape, read what the user typed</td>
             </tr>
             <tr>
               <td>
                 <code>formatDate</code>, <code>formatHijri</code>, <code>formatGregorian</code>
               </td>
-              <td>طباعة التواريخ في التقويمين</td>
+              <td>Print dates in both calendars</td>
             </tr>
             <tr>
               <td>
                 <code>gregorianToHijri</code>, <code>hijriToGregorian</code>, <code>hijriMonthLength</code>
               </td>
-              <td>تحويل بين التقويمين وأطوال الشهور</td>
+              <td>Convert between calendars and month lengths</td>
             </tr>
             <tr>
               <td>
                 <code>validateEgyptianMobile</code>, <code>validateEgyptianLandline</code>, <code>validateEgyptianNationalId</code>
               </td>
-              <td>تحقق من الأرقام المصرية وقراءة الرقم القومي</td>
+              <td>Egyptian number validation, national ID parsing</td>
             </tr>
             <tr>
               <td>
                 <code>truncateEnd</code>, <code>truncateMiddle</code>, <code>isolateLtrRuns</code>, <code>detectDirection</code>
               </td>
-              <td>تقطيع نص وعزل اتجاه</td>
+              <td>Text truncation and direction isolation</td>
             </tr>
           </tbody>
         </table>
@@ -905,20 +905,20 @@ export function Root() {
 function LimitsSection() {
   const limits = [
     [
-      'مش design system كامل',
-      'المكتبة بتدي مكوّنات وشكل افتراضي بسيط بمتغيرات CSS. الثيمات المتقدمة والـ tokens الكاملة مش موجودة هنا.',
+      'Not a full design system',
+      'The library gives components and a simple default look driven by CSS variables. Advanced theming and a full token set are not here.',
     ],
     [
-      'التحقق المصري بس',
-      'الموبايل والرقم القومي لمصر. الخليج وأسواق تانية لسه مش مدعومة، والـ API مصمم إنه يزيد من غير ما يتكسر.',
+      'Egyptian validation only',
+      'Mobile and national ID for Egypt. Gulf and other markets are not supported yet, and the API is shaped to grow without breaking.',
     ],
     [
-      'التواريخ بدون وقت',
-      'التواريخ في المكتبة "يوم" مش "لحظة". لو محتاجة وقت مع منطقة زمنية (موعد ٢:٣٠ بتوقيت القاهرة)، ده مش موجود هنا.',
+      'Dates, not timestamps',
+      'Dates here are a day, not an instant. A time with a time zone, a 2:30 appointment in Cairo, is not modelled.',
     ],
     [
-      'تقويم أم القرى',
-      'التحويل بيستخدم تقويم أم القرى الموجود في ICU. التقويم اللي بيتحدد بالرؤية في بلد معين ممكن يفرق يوم.',
+      'Umm al-Qura calendar',
+      'Conversion uses the Umm al-Qura calendar in ICU. A sighting-based calendar in a given country can differ by a day.',
     ],
     [
       'رقم التحقق القومي',
