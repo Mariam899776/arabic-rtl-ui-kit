@@ -422,50 +422,48 @@ function TextSection() {
   return (
     <Section
       id="text"
-      title="النص والاتجاه"
-      lead="لما جملة عربية يكون جواها رقم أو اسم إنجليزي، الـ bidi بيعيد ترتيب الأجزاء. الحل مش إنك تقاتليه، الحل إنك تقولي له كل جزء بيبدأ وينتهي فين."
+      title="Text and direction"
+      lead="When an Arabic sentence contains a number or an English name, bidi reorders the pieces. The fix is not to fight it: it is to tell it where each piece starts and ends."
     >
       <div className="grid grid--2">
-        <Demo title="جرّبي نص مختلط" note="اكتبي عربي وإنجليزي وأرقام في نفس السطر">
-          <TextField label="النص" value={text} onChange={setText} />
+        <Demo title="Try mixed text" note="Type Arabic, English and digits on the same line">
+          <TextField label="Text" value={text} onChange={setText} />
           <p className="muted">
-            الاتجاه اللي اتحدد:{' '}
-            <strong>{direction === 'rtl' ? 'من اليمين' : direction === 'ltr' ? 'من الشمال' : 'محايد'}</strong> — أول
-            حرف قوي في النص هو اللي بيحدده، زي dir="auto" بالظبط.
+            Direction resolved:{' '}
+            <strong>{direction === 'rtl' ? 'right to left' : direction === 'ltr' ? 'left to right' : 'neutral'}</strong>. The first strong character decides it, exactly like dir="auto".
           </p>
           <label className="slider">
-            <span>أقصى طول: {formatNumber(max)} حرف</span>
+            <span>Max length: {formatNumber(max)} characters</span>
             <input type="range" min={6} max={60} value={max} onChange={(event) => setMax(Number(event.target.value))} />
           </label>
           <table className="kv">
             <tbody>
               <tr>
-                <th>آخر النص</th>
+                <th>End truncated</th>
                 <td>{truncateEnd(text, max)}</td>
               </tr>
               <tr>
-                <th>النص في النص</th>
+                <th>Middle truncated</th>
                 <td>{truncateMiddle(text, max)}</td>
               </tr>
               <tr>
-                <th>الطول بالحروف</th>
+                <th>Length in characters</th>
                 <td dir="ltr">{graphemeLength(text)}</td>
               </tr>
             </tbody>
           </table>
         </Demo>
-        <Demo title="عزل الأجزاء" note="الحروف الخفية اللي بتخلي الترتيب ثابت">
+        <Demo title="Isolating runs" note="The invisible characters that keep the order stable">
           <p className="muted">
-            الجملة دي فيها رقم طلب إنجليزي جوه كلام عربي. لو سبناها للـ bidi ممكن الرقم يتقسم على السطرين.
+            This sentence carries an English order number inside Arabic text. Left to bidi, the number can split across two lines.
           </p>
           <p className="result" dir="rtl">
             {isolateLtrRuns('الطلب INV-2026-14 اتحول للمخزن')}
           </p>
           <Code>{`isolateLtrRuns('الطلب INV-2026-14 اتحول');
-// INV-2026-14 بيلف حواليه isolate، فالترتيب ثابت`}</Code>
+// INV-2026-14 is wrapped in an isolate, so the order holds`}</Code>
           <p className="muted">
-            <code>truncateEnd</code> و<code>truncateMiddle</code> بيقطعوا على حروف كاملة، فمفيش حركة (فتحة، شدة) بتتقصف
-            لوحدها، والـ isolates بتتقفل لو القص قطعها.
+            <code>truncateEnd</code> and <code>truncateMiddle</code> cut on whole characters, so no diacritic is severed from its letter, and any isolate the cut runs through is closed again.
           </p>
         </Demo>
       </div>
@@ -490,14 +488,14 @@ function ComponentsSection() {
   );
 
   return (
-    <Section id="components" title="المكوّنات" lead="المكوّنات اللي شاشة إدارة عربية محتاجاها فعلًا، مبنية على نفس الأساس.">
+    <Section id="components" title="Components" lead="The components an Arabic admin screen actually needs, built on the same foundation.">
       <div className="grid grid--2">
-        <Demo title="Button" note="أربع أشكال وحجمين">
+        <Demo title="Button" note="Four variants, two sizes">
           <div className="row">
-            <Button>حفظ</Button>
-            <Button variant="secondary">إلغاء</Button>
-            <Button variant="ghost">تفاصيل</Button>
-            <Button variant="danger">حذف</Button>
+            <Button>Save</Button>
+            <Button variant="secondary">Cancel</Button>
+            <Button variant="ghost">Details</Button>
+            <Button variant="danger">Delete</Button>
           </div>
           <div className="row">
             <Button size="sm">صغير</Button>
