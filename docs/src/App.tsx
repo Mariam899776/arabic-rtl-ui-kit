@@ -289,13 +289,13 @@ function DatesSection() {
   return (
     <Section
       id="dates"
-      title="التواريخ"
-      lead="التاريخ اللي بيتخزن Date عادي، واللي بيتعرض ممكن يكون هجري أو ميلادي أو الاتنين مع بعض. التحويل في الاتجاهين، مش طباعة بس."
+      title="Dates"
+      lead="What gets stored is an ordinary Date. What gets displayed can be Hijri, Gregorian or both, and the conversion runs both ways rather than only printing."
     >
       <div className="grid grid--2">
-        <Demo title="DateField" note="دوسي على الحقل، وجرّبي زرار هجري">
+        <Demo title="DateField" note="Open the field and try the Hijri button">
           <DateField
-            label="تاريخ الحجز"
+            label="Booking date"
             value={date}
             onChange={setDate}
             hint="الأسهم تنقل يوم، PageUp/PageDown تنقل شهر"
@@ -303,7 +303,7 @@ function DatesSection() {
           <table className="kv">
             <tbody>
               <tr>
-                <th>للتخزين</th>
+                <th>Stored as</th>
                 <td dir="ltr">{date ? toISODate(date) : '—'}</td>
               </tr>
               <tr>
@@ -319,13 +319,13 @@ function DatesSection() {
                 <td>{date ? weekdayName(date) : '—'}</td>
               </tr>
               <tr>
-                <th>الاتنين</th>
+                <th>Both</th>
                 <td>{date ? formatDate(date) : '—'}</td>
               </tr>
             </tbody>
           </table>
         </Demo>
-        <Demo title="أسبوع من التاريخ المختار" note="كل خلية فيها التاريخين">
+        <Demo title="A week from the chosen date" note="Every cell carries both calendars">
           <ul className="week">
             {week.map((day) => (
               <li
@@ -339,8 +339,7 @@ function DatesSection() {
             ))}
           </ul>
           <p className="muted">
-            الشهر الهجري ٢٩ أو ٣٠ يوم حسب تقويم أم القرى، والسنة ٣٥٤ أو ٣٥٥ يوم. المكتبة بتسأل ICU في كل مرة بدل ما تخزّن
-            جدول ثابت بيقدم.
+            A Hijri month is 29 or 30 days under Umm al-Qura, and a year is 354 or 355 days. The library asks ICU every time instead of storing a table that goes stale.
           </p>
         </Demo>
       </div>
@@ -362,13 +361,13 @@ function ValidationSection() {
   return (
     <Section
       id="validation"
-      title="التحقق"
-      lead="الموبايل المصري أربع بادئات، والرقم القومي ١٤ رقم فيهم تاريخ ميلاد ومحافظة ونوع ورقم تحقق. الاتنين هنا بيتقروا فعلًا."
+      title="Validation"
+      lead="An Egyptian mobile number has four valid prefixes, and the national ID carries a birth date, a governorate, a sex and a check digit inside its fourteen digits. Both are actually parsed here."
     >
       <div className="grid grid--2">
-        <Demo title="PhoneField" note="جرّبي ٠١٠١٢٣٤٥٦٧٨ أو +20 10 1234 5678">
+        <Demo title="PhoneField" note="Try ٠١٠١٢٣٤٥٦٧٨ or +20 10 1234 5678">
           <PhoneField
-            label="رقم الموبايل"
+            label="Mobile number"
             value={phone}
             onChange={(next, validation) => {
               setPhone(next);
@@ -378,29 +377,28 @@ function ValidationSection() {
           <table className="kv">
             <tbody>
               <tr>
-                <th>للتخزين</th>
+                <th>Stored as</th>
                 <td dir="ltr">{phoneResult?.normalized ?? '—'}</td>
               </tr>
               <tr>
-                <th>العرض</th>
+                <th>Displayed as</th>
                 <td dir="ltr">{phoneResult?.formatted ?? '—'}</td>
               </tr>
               <tr>
-                <th>الشبكة</th>
+                <th>Carrier</th>
                 <td>{phoneResult?.carrier ?? '—'}</td>
               </tr>
               <tr>
-                <th>الحالة</th>
-                <td>{phoneResult?.valid ? 'صح' : (phoneResult?.error?.message ?? '—')}</td>
+                <th>State</th>
+                <td>{phoneResult?.valid ? 'valid' : (phoneResult?.error?.message ?? '—')}</td>
               </tr>
             </tbody>
           </table>
         </Demo>
-        <Demo title="NationalIdField" note="الرقم اللي جوه الحقل رقم صحيح كامل">
-          <NationalIdField label="الرقم القومي" value={nid} onChange={(next) => setNid(next)} />
+        <Demo title="NationalIdField" note="The number in the field is a complete valid one">
+          <NationalIdField label="National ID" value={nid} onChange={(next) => setNid(next)} />
           <p className="muted">
-            المكتبة بتقرأ الـ ١٤ رقم وبتطلع منهم تاريخ الميلاد (هجري وميلادي) والنوع والمحافظة، وبتتحقق من رقم التحقق
-            الأخير بالوزن المعروف. رقم غلط بيقول غلط.
+            The library reads all fourteen digits and returns the birth date in both calendars, the sex and the governorate, then checks the last digit against the standard weights. A wrong number is reported as wrong.
           </p>
         </Demo>
       </div>
