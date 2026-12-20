@@ -30,15 +30,15 @@ import {
 } from '../../src/index.js';
 
 const NAV = [
-  ['why', 'ليه المكتبة دي'],
-  ['numbers', 'الأرقام'],
-  ['dates', 'التواريخ'],
-  ['validation', 'التحقق'],
-  ['text', 'النص والاتجاه'],
-  ['components', 'المكوّنات'],
-  ['admin', 'شاشة إدارة كاملة'],
-  ['install', 'التثبيت والاستخدام'],
-  ['limits', 'الحدود'],
+  ['why', 'Why this kit'],
+  ['numbers', 'Numbers'],
+  ['dates', 'Dates'],
+  ['validation', 'Validation'],
+  ['text', 'Text and direction'],
+  ['components', 'Components'],
+  ['admin', 'Full admin screen'],
+  ['install', 'Install and use'],
+  ['limits', 'Limits'],
 ] as const;
 
 function Section({ id, title, lead, children }: { id: string; title: string; lead?: string; children: React.ReactNode }) {
@@ -93,67 +93,65 @@ function Hero({
     <header className="hero" id="top">
       <div className="hero__badge">v0.1.0 · MIT · React 18+</div>
       <h1 className="hero__title">
-        مكتبة مكوّنات عربية
-        <span className="hero__titleAccent">من الأول</span>
+        An Arabic component library
+        <span className="hero__titleAccent">from the first line</span>
       </h1>
       <p className="hero__lead">
-        معظم مكتبات المكوّنات بتتعامل مع العربي كترجمة بعدين: بتحط <code>dir="rtl"</code> وخلاص. النتيجة إن الأرقام
-        بتتقلب، والتاريخ الهجري مش موجود، والرقم القومي بيتقبل وهو غلط، والنص بيتقطع في نص الحرف.
+        Most component libraries treat Arabic as an afterthought: add <code>dir="rtl"</code> and stop. The numbers flip, the Hijri date is missing, a national ID passes when it is wrong, and text breaks in the middle of a letter.
         <br />
-        دي المكتبة اللي بتعمل الحاجات دي صح من أول سطر: RTL هو الافتراضي، والأرقام الهندية قابلة للتبديل، والهجري
-        جنب الميلادي، وتحقق حقيقي من الموبايل والرقم القومي، وتقطيع نص بيحترم الحروف العربية.
+        This library does those things right from the first line: RTL is the default, Arabic-Indic numerals are switchable, Hijri sits beside Gregorian, phone and national ID validation is real, and text is split on whole characters.
       </p>
       <div className="hero__install" dir="ltr">
         <code>npm i arabic-rtl-ui-kit</code>
       </div>
       <div className="hero__switches">
         <div className="switch">
-          <span className="switch__label">الأرقام</span>
+          <span className="switch__label">Numerals</span>
           <div className="switch__group">
             <button
               type="button"
               className={numerals === 'arabic-indic' ? 'switch__btn switch__btn--on' : 'switch__btn'}
               onClick={() => setNumerals('arabic-indic')}
             >
-              هندية ٠١٢٣
+              Arabic-Indic ٠١٢٣
             </button>
             <button
               type="button"
               className={numerals === 'latin' ? 'switch__btn switch__btn--on' : 'switch__btn'}
               onClick={() => setNumerals('latin')}
             >
-              لاتينية 0123
+              Latin 0123
             </button>
           </div>
         </div>
         <div className="switch">
-          <span className="switch__label">التاريخ</span>
+          <span className="switch__label">Dates</span>
           <div className="switch__group">
             <button
               type="button"
               className={calendar === 'both' ? 'switch__btn switch__btn--on' : 'switch__btn'}
               onClick={() => setCalendar('both')}
             >
-              هجري + ميلادي
+              Hijri + Gregorian
             </button>
             <button
               type="button"
               className={calendar === 'hijri' ? 'switch__btn switch__btn--on' : 'switch__btn'}
               onClick={() => setCalendar('hijri')}
             >
-              هجري
+              Hijri
             </button>
             <button
               type="button"
               className={calendar === 'gregorian' ? 'switch__btn switch__btn--on' : 'switch__btn'}
               onClick={() => setCalendar('gregorian')}
             >
-              ميلادي
+              Gregorian
             </button>
           </div>
         </div>
         <div className="switch">
-          <span className="switch__label">الاتجاه</span>
+          <span className="switch__label">Direction</span>
           <div className="switch__group">
             <button
               type="button"
@@ -173,7 +171,7 @@ function Hero({
         </div>
       </div>
       <p className="hero__hint">
-        المفاتيح اللي فوق بتغيّر الصفحة كلها، لأن الإعداد بيجي من الـ provider مش من كل مكوّن لوحده.
+        The switches above change the whole page, because the setting comes from the provider rather than from each component.
       </p>
     </header>
   );
