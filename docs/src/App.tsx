@@ -69,7 +69,7 @@ function Demo({ title, children, note }: { title: string; children: React.ReactN
         <span className="demo__title">{title}</span>
         {note ? <span className="demo__note">{note}</span> : null}
       </div>
-      <div className="demo__body">{children}</div>
+      <div className="demo__body" dir="rtl">{children}</div>
     </div>
   );
 }
@@ -952,7 +952,8 @@ export function App() {
 
   return (
     <ArabicProvider numerals={numerals} calendar={calendar} direction={direction} className="docs">
-      <div className="docs__shell">
+      {/* The chrome is English; the provider still sets the direction the demos render in. */}
+      <div className="docs__shell" dir="ltr">
         <aside className="sidebar">
           <a className="sidebar__brand" href="#top">
             <span className="sidebar__mark">A</span>
