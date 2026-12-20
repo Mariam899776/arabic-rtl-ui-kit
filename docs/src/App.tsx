@@ -921,18 +921,18 @@ function LimitsSection() {
       'Conversion uses the Umm al-Qura calendar in ICU. A sighting-based calendar in a given country can differ by a day.',
     ],
     [
-      'رقم التحقق القومي',
-      'المكتبة بتتحقق بوزن الأرقام المنشور. الأرقام القديمة اللي اتصدرت قبل ما القاعدة تنتشر ممكن تترفض، فالأحسن تعرضي رسالة بدل ما تعدّيها.',
+      'The national ID check digit',
+      'Validation uses the published digit weights. Numbers issued before that rule spread can fail it, so show the user a message rather than letting them through.',
     ],
-    ['ESM بس', 'الحزمة بتتصدّر ESM بس. أي مشروع CommonJS قديم محتاج build step.'],
-    ['مفيش تنسيق نص غني', 'مفيش bold أو روابط جوه الخلية. الـ table بيعرض نص وأرقام وتواريخ.'],
+    ['ESM only', 'The package ships as ESM only. An older CommonJS project needs a build step.'],
+    ['No rich text', 'No bold or links inside a cell. The table renders text, numbers and dates.'],
     [
-      'الاختبارات في jsdom',
-      'الاختبارات بتشتغل في jsdom، يعني بتغطي السلوك والـ ARIA. الشكل النهائي والخطوط لازم تتشاف في متصفح حقيقي.',
+      'Tests run in jsdom',
+      'The tests run in jsdom, so they cover behaviour and ARIA. Final layout and fonts still have to be checked in a real browser.',
     ],
   ];
   return (
-    <Section id="limits" title="الحدود" lead="الجزء اللي بيتقال بصراحة أهم من الجزء اللي بيتقال بحماس.">
+    <Section id="limits" title="Limits" lead="The part said plainly matters more than the part said with enthusiasm.">
       <ul className="limits">
         {limits.map(([title, body]) => (
           <li key={title} className="limits__item">
@@ -955,10 +955,10 @@ export function App() {
       <div className="docs__shell">
         <aside className="sidebar">
           <a className="sidebar__brand" href="#top">
-            <span className="sidebar__mark">ع</span>
+            <span className="sidebar__mark">A</span>
             <span>
               arabic-rtl-ui-kit
-              <small>مكوّنات React عربية</small>
+              <small>Arabic React components</small>
             </span>
           </a>
           <nav className="sidebar__nav">
@@ -995,7 +995,7 @@ export function App() {
           <InstallSection />
           <LimitsSection />
           <footer className="footer">
-            <span>TypeScript و React، والاختبارات بـ Vitest.</span>
+            <span>TypeScript and React, tests with Vitest.</span>
             <span dir="ltr">MIT © 2026 Mariam Shebl</span>
           </footer>
         </main>
