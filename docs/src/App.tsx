@@ -230,12 +230,12 @@ function NumbersSection() {
   return (
     <Section
       id="numbers"
-      title="الأرقام"
-      lead="الرقم بيتنسق بـ Intl وبعدين بيتغير شكل الأرقام بس. عشان كده الفاصلة والتقريب ما بيتغيروش لما تبدلي بين الهندية واللاتينية."
+      title="Numbers"
+      lead="The number is formatted by Intl and only the glyphs change after that, which is why the separators and rounding stay put when you switch between Arabic-Indic and Latin."
     >
       <div className="grid grid--2">
-        <Demo title="جرّبي رقم" note="اكتبي رقم أو استخدمي السهمين">
-          <NumberField label="المبلغ" value={amount} onChange={setAmount} decimals={2} suffix="ج.م" />
+        <Demo title="Try a number" note="Type a number or use the arrows">
+          <NumberField label="Amount" value={amount} onChange={setAmount} decimals={2} suffix="ج.م" />
           <table className="kv">
             <tbody>
               <tr>
@@ -251,21 +251,21 @@ function NumbersSection() {
                 <td>{formatPercent((amount ?? 0) / 1000)}</td>
               </tr>
               <tr>
-                <th>القيمة المخزنة</th>
+                <th>Stored value</th>
                 <td dir="ltr">{String(amount ?? 0)}</td>
               </tr>
             </tbody>
           </table>
         </Demo>
-        <Demo title="الجمع في العربي ست حالات مش حالتين">
-          <NumberField label="عدد الصفوف" value={count} onChange={setCount} min={0} max={500} />
+        <Demo title="Arabic counts six ways, not two">
+          <NumberField label="Rows" value={count} onChange={setCount} min={0} max={500} />
           <p className="result">{formatCount(count ?? 0, rows)}</p>
           <p className="muted">
-            صفر: صفوف · واحد: صف · اتنين: صفين · من ٣ لـ ١٠: صفوف · من ١١ لـ ٩٩: صفًا · ١٠٠ وأكتر: صف
+            zero, one, two, few, many, other: the six plural forms Arabic actually uses, chosen by the number.
           </p>
         </Demo>
       </div>
-      <Code caption="الاستخدام">{`import { formatNumber, formatCurrency, formatCount } from 'arabic-rtl-ui-kit';
+      <Code caption="Usage">{`import { formatNumber, formatCurrency, formatCount } from 'arabic-rtl-ui-kit';
 
 formatNumber(1234.5);                          // ١٬٢٣٤٫٥
 formatNumber(1234.5, { numerals: 'latin' });   // 1,234.5
@@ -344,7 +344,7 @@ function DatesSection() {
           </p>
         </Demo>
       </div>
-      <Code caption="الاستخدام">{`import { formatDate, formatHijri, toISODate, hijriToGregorian } from 'arabic-rtl-ui-kit';
+      <Code caption="Usage">{`import { formatDate, formatHijri, toISODate, hijriToGregorian } from 'arabic-rtl-ui-kit';
 
 formatDate(new Date(2026, 11, 15));            // ٦ رجب ١٤٤٨ هـ · ١٥ ديسمبر ٢٠٢٦ م
 formatHijri(new Date(2026, 11, 15));           // ٦ رجب ١٤٤٨ هـ
@@ -404,7 +404,7 @@ function ValidationSection() {
           </p>
         </Demo>
       </div>
-      <Code caption="الاستخدام">{`import { validateEgyptianMobile, validateEgyptianNationalId } from 'arabic-rtl-ui-kit';
+      <Code caption="Usage">{`import { validateEgyptianMobile, validateEgyptianNationalId } from 'arabic-rtl-ui-kit';
 
 validateEgyptianMobile('٠١٠١٢٣٤٥٦٧٨');
 // { valid: true, normalized: '+201012345678', carrier: 'فودافون', error: null }
