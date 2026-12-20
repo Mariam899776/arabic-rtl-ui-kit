@@ -180,35 +180,35 @@ function Hero({
 function WhySection() {
   const items = [
     {
-      title: 'RTL افتراضي',
-      body: 'مش محتاجة تحطي dir في كل مكان. الـ provider بيحط dir="rtl" و lang="ar-EG" مرة واحدة، وكل ستايل في المكتبة مكتوب بخصائص منطقية (inline-start) فبيتقلب لوحده.',
+      title: 'RTL by default',
+      body: 'No need to set dir everywhere. The provider sets dir="rtl" and lang="ar-EG" once, and every style in the library is written with logical properties (inline-start), so it mirrors on its own.',
     },
     {
-      title: 'أرقام هندية قابلة للتبديل',
-      body: 'العرض بيتغير والقيمة ما بتتغيرش. تقدر تعرضي ١٬٢٥٠٫٥٠ ج.م في الواجهة وتخزني 1250.5 زي ما هي، وتقرأي اللي المستخدم كتبه بالعربي أو بالإنجليزي.',
+      title: 'Switchable Arabic-Indic numerals',
+      body: 'The display changes, the value does not. Show ١٬٢٥٠٫٥٠ EGP in the interface while storing 1250.5, and read what the user typed whether it was written in Arabic or Latin digits.',
     },
     {
-      title: 'هجري جنب الميلادي',
-      body: 'تقويم أم القرى من ICU، بتحويل في الاتجاهين. الـ date picker بيمشي الشهر الهجري يوم بيوم، والنتيجة النهائية Date عادي للتخزين.',
+      title: 'Hijri beside Gregorian',
+      body: 'Umm al-Qura from ICU, converting both ways. The date picker walks a Hijri month day by day, and the value you store is an ordinary Date.',
     },
     {
-      title: 'تحقق مصري حقيقي',
-      body: 'الموبايل: ٠١٠ و٠١١ و٠١٢ و٠١٥ والشركة بالاسم. الرقم القومي: التاريخ والمحافظة والنوع ورقم التحقق، مش "١٤ رقم" وخلاص.',
+      title: 'Real Egyptian validation',
+      body: 'Phone: 010, 011, 012 and 015, with the carrier named. National ID: the birth date, governorate, sex and check digit, not just a string of fourteen digits.',
     },
     {
-      title: 'نص بيتقطع صح',
-      body: 'التقطيع بيحصل على حروف كاملة (grapheme)، فمفيش حركة بتتقصف من حرفها، والسلسلة اللي فيها إنجليزي وأرقام جوه جملة عربية بتفضل في ترتيبها.',
+      title: 'Text split correctly',
+      body: 'Splitting happens on whole graphemes, so no diacritic is cut away from its letter, and a Latin or numeric run inside an Arabic sentence keeps its order.',
     },
     {
-      title: 'API مكتوب بـ TypeScript',
-      body: 'كل prop وكل نتيجة تحقق لها نوع. لو نسيتي prop أو كتبتي اسم غلط، الـ build بيفشل قبل ما حد يشوف الشاشة.',
+      title: 'A typed TypeScript API',
+      body: 'Every prop and every validation result has a type. A missing prop or a misspelled name fails the build before anyone sees the screen.',
     },
   ];
   return (
     <Section
       id="why"
-      title="ستة حاجات بتتصلح لما العربي يبقى الأصل"
-      lead="كل واحدة من دول مشكلة بتظهر في كل شاشة عربية، وكل واحدة اتحلت هنا مرة واحدة بدل ما تتحل في كل مشروع."
+      title="Six things that get fixed when Arabic is the default"
+      lead="Each of these is a problem that shows up in every Arabic interface, and each one is solved here once instead of in every project."
     >
       <div className="grid grid--3">
         {items.map((item) => (
