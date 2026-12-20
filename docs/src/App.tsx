@@ -645,9 +645,9 @@ function AdminSection() {
   );
 
   const statusLabel: Record<string, string> = {
-    confirmed: 'مؤكد',
-    pending: 'مستني تأكيد',
-    cancelled: 'ملغي',
+    confirmed: 'Confirmed',
+    pending: 'Awaiting',
+    cancelled: 'Cancelled',
   };
 
   const filtered = bookings.filter((row) => {
