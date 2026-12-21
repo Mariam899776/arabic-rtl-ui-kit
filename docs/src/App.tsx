@@ -430,7 +430,7 @@ function TextSection() {
           <TextField label="Text" value={text} onChange={setText} />
           <p className="muted">
             Direction resolved:{' '}
-            <strong>{direction === 'rtl' ? 'right to left' : direction === 'ltr' ? 'left to right' : 'neutral'}</strong>. The first strong character decides it, exactly like dir="auto".
+            <strong>{direction === 'rtl' ? 'right to left' : direction === 'ltr' ? 'left to right' : 'neutral'}</strong>. The first strong character decides it, exactly like <span dir="ltr">dir="auto".</span>
           </p>
           <label className="slider">
             <span>Max length: {formatNumber(max)} characters</span>

@@ -464,11 +464,13 @@ a {
 .code__body {
   margin: 0;
   padding: 14px 16px;
-  overflow-x: auto;
+  overflow-x: hidden;
   color: #e7e3de;
   line-height: 1.65;
   font-size: 0.82rem;
   text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- admin demo ---------- */
