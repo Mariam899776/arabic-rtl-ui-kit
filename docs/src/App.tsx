@@ -260,7 +260,7 @@ function NumbersSection() {
         <Demo title="Arabic counts six ways, not two">
           <NumberField label="Rows" value={count} onChange={setCount} min={0} max={500} />
           <p className="result">{formatCount(count ?? 0, rows)}</p>
-          <p className="muted">
+          <p className="muted" dir="ltr">
             zero, one, two, few, many, other: the six plural forms Arabic actually uses, chosen by the number.
           </p>
         </Demo>
@@ -338,7 +338,7 @@ function DatesSection() {
               </li>
             ))}
           </ul>
-          <p className="muted">
+          <p className="muted" dir="ltr">
             A Hijri month is 29 or 30 days under Umm al-Qura, and a year is 354 or 355 days. The library asks ICU every time instead of storing a table that goes stale.
           </p>
         </Demo>
@@ -397,7 +397,7 @@ function ValidationSection() {
         </Demo>
         <Demo title="NationalIdField" note="The number in the field is a complete valid one">
           <NationalIdField label="National ID" value={nid} onChange={(next) => setNid(next)} />
-          <p className="muted">
+          <p className="muted" dir="ltr">
             The library reads all fourteen digits and returns the birth date in both calendars, the sex and the governorate, then checks the last digit against the standard weights. A wrong number is reported as wrong.
           </p>
         </Demo>
@@ -428,12 +428,12 @@ function TextSection() {
       <div className="grid grid--2">
         <Demo title="Try mixed text" note="Type Arabic, English and digits on the same line">
           <TextField label="Text" value={text} onChange={setText} />
-          <p className="muted">
+          <p className="muted" dir="ltr">
             Direction resolved:{' '}
             <strong>{direction === 'rtl' ? 'right to left' : direction === 'ltr' ? 'left to right' : 'neutral'}</strong>. The first strong character decides it, exactly like <span dir="ltr">dir="auto".</span>
           </p>
           <label className="slider">
-            <span>Max length: {formatNumber(max)} characters</span>
+            <span dir="ltr">Max length: {formatNumber(max)} characters</span>
             <input type="range" min={6} max={60} value={max} onChange={(event) => setMax(Number(event.target.value))} />
           </label>
           <table className="kv">
@@ -454,7 +454,7 @@ function TextSection() {
           </table>
         </Demo>
         <Demo title="Isolating runs" note="The invisible characters that keep the order stable">
-          <p className="muted">
+          <p className="muted" dir="ltr">
             This sentence carries an English order number inside Arabic text. Left to bidi, the number can split across two lines.
           </p>
           <p className="result" dir="rtl">
@@ -462,7 +462,7 @@ function TextSection() {
           </p>
           <Code>{`isolateLtrRuns('الطلب INV-2026-14 اتحول');
 // INV-2026-14 is wrapped in an isolate, so the order holds`}</Code>
-          <p className="muted">
+          <p className="muted" dir="ltr">
             <code>truncateEnd</code> and <code>truncateMiddle</code> cut on whole characters, so no diacritic is severed from its letter, and any isolate the cut runs through is closed again.
           </p>
         </Demo>
